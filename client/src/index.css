@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+/* SAFAR design tokens */
+@theme {
+  --color-primary: #4537bd;
+  --color-primary-50: #f8f7ff;
+  --color-primary-100: #eeecfd;
+  --color-primary-200: #d9d5fa;
+  --color-primary-600: #3a2ea3;
+  --color-primary-700: #2f2585;
+  --color-lavender: #f8f7ff;
+  --color-ink: #19162b;
+  --color-muted: #77738a;
+  --color-line: #e8e6f3;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1rem;
+  --shadow-soft: 0 1px 2px rgb(25 22 43 / 0.04), 0 4px 16px rgb(69 55 189 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(25 22 43 / 0.05), 0 12px 32px rgb(69 55 189 / 0.12);
+
+  --animate-fade-up: fade-up 0.25s ease-out both;
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Horizontally scrollable rows (e.g. category chips on mobile) without a visible scrollbar. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+dialog::backdrop {
+  background: rgb(25 22 43 / 0.45);
+  backdrop-filter: blur(2px);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* keep anchored sections clear of the sticky navbar */
+  }
+  body {
+    @apply bg-lavender text-ink font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-ink tracking-tight;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
